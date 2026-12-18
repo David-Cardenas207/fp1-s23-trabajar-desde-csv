@@ -1,14 +1,18 @@
-# Paso 0 · El archivo común
+# Paso 1 · Modelo
 
-**Actividad 1 · El archivo (5 min).**
+**Actividad 1.** Antes de leer el archivo, decidimos qué es una partida.
 
-Abrid `partidas.csv` con el editor (y, si queréis, con una hoja de cálculo).
+`partida.py`: la `Partida` de la sesión 22 con un dato nuevo, la **fecha**, y su tipo:
 
-- ¿Qué es cada línea? ¿Qué datos tiene una partida y de qué tipo es cada uno?
-- ¿Cuántas líneas hay? (una cabecera y 200 partidas)
-- Hay **cinco líneas que no cumplen las normas**. ¿Las encontráis a ojo? ¿Y si fueran 200.000 líneas?
-- «Íñigo», «Álvaro» y «Raúl» llevan tilde. Esas sí son válidas.
+| Dato | Tipo | En el archivo es… |
+|---|---|---|
+| `jugador` | `str` | texto |
+| `puntos` | `int` | texto: `"5234"` |
+| `fecha` | `date` | texto: `"2026-11-17"` |
+| `duracion` | `int` | texto: `"1078"` |
 
-Reto para el grupo: que vuestro programa cargue el archivo **sin detenerse** por una línea mala y diga cuántas ha cargado y cuántas ha descartado. Todo el grupo debería obtener la misma cifra.
+En el archivo **todo es texto**. Leer un CSV es convertir cada línea de texto en un objeto con sus tipos.
 
-Siguiente: `git switch paso-1-modelo`
+Solo datos, sin comportamiento ni normas: todavía se podría crear `Partida("", -50, ...)`.
+
+Siguiente: `git switch paso-2-interfaces`
