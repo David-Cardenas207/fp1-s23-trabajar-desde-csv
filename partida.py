@@ -10,3 +10,9 @@ class Partida:
     puntos: int    # entre 0 y 9999
     fecha: date    # el día que se jugó
     duracion: int  # en segundos, mayor que 0
+
+    @classmethod
+    def desde_linea(cls, linea: str) -> "Partida":
+        """Convierte una línea del CSV («jugador;puntos;fecha;duracion») en una Partida.
+        Lanza ValueError si la línea no cumple las normas."""
+        raise NotImplementedError

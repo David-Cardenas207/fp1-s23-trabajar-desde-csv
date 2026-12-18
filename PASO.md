@@ -1,18 +1,16 @@
-# Paso 1 · Modelo
+# Paso 2 · Interfaces
 
-**Actividad 1.** Antes de leer el archivo, decidimos qué es una partida.
+**Actividad 1.** Las firmas, antes de programar nada. Solo dicen **qué** se hace, no **cómo**.
 
-`partida.py`: la `Partida` de la sesión 22 con un dato nuevo, la **fecha**, y su tipo:
+- `Partida.desde_linea(linea) -> Partida`: de una línea de texto a un objeto con tipos. Si la línea no cumple las normas, lanza `ValueError`.
+- `lector.cargar(ruta) -> Carga`: lee el archivo entero. `Carga` tiene dos datos: `partidas` (las válidas) y `descartadas` (los números de línea de las que no).
+- `preguntas.py`: las tres preguntas de la Actividad 2.
+  - `record(partidas) -> Partida`
+  - `partidas_de(partidas, jugador) -> list[Partida]`
+  - `media_de_puntos(partidas) -> float`
 
-| Dato | Tipo | En el archivo es… |
-|---|---|---|
-| `jugador` | `str` | texto |
-| `puntos` | `int` | texto: `"5234"` |
-| `fecha` | `date` | texto: `"2026-11-17"` |
-| `duracion` | `int` | texto: `"1078"` |
+Preguntas para el grupo:
+- ¿Por qué `cargar` devuelve también las descartadas, y no solo cuántas?
+- ¿Por qué las preguntas reciben una lista y no la ruta del archivo? (lo veremos en el paso 6)
 
-En el archivo **todo es texto**. Leer un CSV es convertir cada línea de texto en un objeto con sus tipos.
-
-Solo datos, sin comportamiento ni normas: todavía se podría crear `Partida("", -50, ...)`.
-
-Siguiente: `git switch paso-2-interfaces`
+Siguiente: `git switch paso-3-tests`
