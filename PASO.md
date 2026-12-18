@@ -1,16 +1,17 @@
-# Paso 2 · Interfaces
+# Paso 3 · Tests primero
 
-**Actividad 1.** Las firmas, antes de programar nada. Solo dicen **qué** se hace, no **cómo**.
+**Actividades 1 y 2.** Las normas y las respuestas esperadas, escritas **antes** del código.
 
-- `Partida.desde_linea(linea) -> Partida`: de una línea de texto a un objeto con tipos. Si la línea no cumple las normas, lanza `ValueError`.
-- `lector.cargar(ruta) -> Carga`: lee el archivo entero. `Carga` tiene dos datos: `partidas` (las válidas) y `descartadas` (los números de línea de las que no).
-- `preguntas.py`: las tres preguntas de la Actividad 2.
-  - `record(partidas) -> Partida`
-  - `partidas_de(partidas, jugador) -> list[Partida]`
-  - `media_de_puntos(partidas) -> float`
+```bash
+pytest
+```
 
-Preguntas para el grupo:
-- ¿Por qué `cargar` devuelve también las descartadas, y no solo cuántas?
-- ¿Por qué las preguntas reciben una lista y no la ruta del archivo? (lo veremos en el paso 6)
+Todo en rojo: todavía no hay comportamiento.
 
-Siguiente: `git switch paso-3-tests`
+- `tests/test_partida.py`: una línea válida, los nombres con tilde, los límites 0 y 9999, **las cinco líneas malas del archivo** y otras que tampoco cumplen (10000 puntos, duración 0, el 31 de noviembre, nombre en blanco).
+- `tests/test_lector.py`: **195 válidas y 5 descartadas**, en las líneas 19, 60, 101, 142 y 183; un archivo solo con cabecera.
+- `tests/test_preguntas.py`: récord **Íñigo 9996**, **12** partidas de Zoe y media **5427,5**.
+
+Pregunta para el grupo: el test del 31 de noviembre, ¿lo habríais pensado? ¿Qué otras líneas malas podrían llegar en un archivo real?
+
+Siguiente: `git switch paso-4-cargar`
