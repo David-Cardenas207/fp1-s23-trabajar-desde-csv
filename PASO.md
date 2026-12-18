@@ -1,17 +1,17 @@
-# Paso 3 · Tests primero
+# Paso 4 · Cargar sin caerse
 
-**Actividades 1 y 2.** Las normas y las respuestas esperadas, escritas **antes** del código.
+**Actividad 1 · Cargar (20 min) y comparación (5 min).**
 
 ```bash
-pytest
+python main.py
+pytest tests/test_partida.py tests/test_lector.py
 ```
 
-Todo en rojo: todavía no hay comportamiento.
+- `partida.py`: las **normas** como invariantes de `Partida` (igual que en la sesión 22) y `desde_linea`, que parte la línea por `;` y convierte cada campo a su tipo. Si algo falla, `ValueError`.
+- `lector.py`: abre el archivo, salta la cabecera y recorre **línea a línea**. Cada línea va dentro de un `try/except`: si no cumple las normas se apunta su número y el programa **sigue**.
 
-- `tests/test_partida.py`: una línea válida, los nombres con tilde, los límites 0 y 9999, **las cinco líneas malas del archivo** y otras que tampoco cumplen (10000 puntos, duración 0, el 31 de noviembre, nombre en blanco).
-- `tests/test_lector.py`: **195 válidas y 5 descartadas**, en las líneas 19, 60, 101, 142 y 183; un archivo solo con cabecera.
-- `tests/test_preguntas.py`: récord **Íñigo 9996**, **12** partidas de Zoe y media **5427,5**.
+Resultado: **195 válidas y 5 descartadas** (líneas 19, 60, 101, 142 y 183). 19 tests en verde; los 4 de las preguntas siguen en rojo.
 
-Pregunta para el grupo: el test del 31 de noviembre, ¿lo habríais pensado? ¿Qué otras líneas malas podrían llegar en un archivo real?
+Pregunta para el grupo: si alguien ha obtenido otra cifra, ¿qué línea trata distinto? (pista: el otro separador da 1 campo, no 4)
 
-Siguiente: `git switch paso-4-cargar`
+Siguiente: `git switch paso-5-preguntas`

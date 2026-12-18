@@ -14,4 +14,13 @@ class Carga:
 def cargar(ruta: str) -> Carga:
     """Lee el CSV línea a línea, salta la cabecera y convierte cada línea en una Partida.
     Las líneas que no cumplen las normas se descartan sin detener el programa."""
-    raise NotImplementedError
+    carga = Carga()
+    with open(ruta, encoding="utf-8") as archivo:
+        next(archivo)  # saltar la cabecera (línea 1)
+        for numero, linea in enumerate(archivo, start=2):
+            try:
+                carga.partidas.append(Partida.desde_linea(linea))
+            except ValueError:
+                carga.descartadas.append(numero)  # se apunta y el programa sigue
+    # al salir del "with", el archivo se cierra
+    return carga
