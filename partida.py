@@ -34,4 +34,4 @@ class Partida:
             raise ValueError(f"Se esperaban {CAMPOS} campos y hay {len(campos)}")
         jugador, puntos, fecha, duracion = campos
         # int("abc") y date.fromisoformat("2026-11-31") ya lanzan ValueError
-        return cls(jugador.strip(), int(puntos), date.fromisoformat(fecha), int(duracion))
+        return cls(jugador.strip(), short(puntos), date.fromisoformat(fecha), int(duracion))
